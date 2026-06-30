@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Solver</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid black;
+        }
+
+        input {
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            font-size: 18px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sudoku Solver</h1>
+
+<table id="sudoku"></table>
+
+<button onclick="solveSudoku()">Solve</button>
+<button onclick="clearBoard()">Clear</button>
+
+<script>
+const table = document.getElementById("sudoku");
+
+// Create 9x9 grid
+for(let i = 0; i < 9; i++) {
+    let row = document.createElement("tr");
+
+    for(let j = 0; j < 9; j++) {
+        let cell = document.createElement("td");
+        let input = document.createElement("input");
+        input.maxLength = 1;
+
+        cell.appendChild(input);
+        row.appendChild(cell);
+    }
+
+    table.appendChild(row);
+}
+
+function getBoard() {
+    let board = [];
+
+    for(let i = 0; i < 9; i++) {
+        board[i] = [];
+
+        for(let j = 0; j < 9; j++) {
+            let value = table.rows[i].cells[j].firstChild.value;
+            board[i][j] = value === "" ? 0 : parseInt(value);
+        }
+    }
+
+    return board;
+}
+
+function setBoard(board) {
+    for(let i = 0; i < 9; i++) {
+        for(let j = 0; j < 9; j++) {
+            table.rows[i].cells[j].firstChild.value = board[i][j];
+        }
+    }
+}
+
+function isValid(board, row, col, num) {
+
+    for(let x = 0; x < 9; x++) {
+        if(board[row][x] === num) return false;
+    }
+
+    for(let x = 0; x < 9; x++) {
+        if(board[x][col] === num) return false;
+    }
+
+    let startRow = row - row % 3;
+    let startCol = col - col % 3;
+
+    for(let i = 0; i < 3; i++) {
+        for(let j = 0; j < 3; j++) {
+            if(board[startRow + i][startCol + j] === num)
+                return false;
+        }
+    }
+
+    return true;
+}
+
+function solve(board) {
+
+    for(let row = 0; row < 9; row++) {
+        for(let col = 0; col < 9; col++) {
+
+            if(board[row][col] === 0) {
+
+                for(let num = 1; num <= 9; num++) {
+
+                    if(isValid(board, row, col, num)) {
+
+                        board[row][col] = num;
+
+                        if(solve(board))
+                            return true;
+
+                        board[row][col] = 0;
+                    }
+                }
+
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+function solveSudoku() {
+    let board = getBoard();
+
+    if(solve(board)) {
+        setBoard(board);
+        alert("Sudoku Solved!");
+    } else {
+        alert("No solution exists.");
+    }
+}
+
+function clearBoard() {
+    let inputs = document.querySelectorAll("input");
+
+    inputs.forEach(input => {
+        input.value = "";
+    });
+}
+</script>
+
+</body>
+</html>

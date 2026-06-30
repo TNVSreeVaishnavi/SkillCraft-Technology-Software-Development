@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #attempts {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Number Guessing Game</h2>
+    <p>Guess a number between 1 and 100</p>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+
+    <button onclick="checkGuess()">Submit Guess</button>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts: 0</p>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let count = 0;
+
+    function checkGuess() {
+        let userGuess = parseInt(document.getElementById("guess").value);
+        count++;
+
+        if (isNaN(userGuess)) {
+            document.getElementById("message").innerHTML =
+                "Please enter a valid number!";
+            return;
+        }
+
+        if (userGuess === randomNumber) {
+            document.getElementById("message").innerHTML =
+                `🎉 Correct! You guessed the number in ${count} attempts.`;
+        }
+        else if (userGuess < randomNumber) {
+            document.getElementById("message").innerHTML =
+                "Too Low! Try Again.";
+        }
+        else {
+            document.getElementById("message").innerHTML =
+                "Too High! Try Again.";
+        }
+
+        document.getElementById("attempts").innerHTML =
+            `Attempts: ${count}`;
+    }
+</script>
+
+</body>
+</html>
